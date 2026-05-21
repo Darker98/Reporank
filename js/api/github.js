@@ -54,6 +54,12 @@ export async function fetchCommitActivity(owner, repo, token) {
 
     clearTimeout(timeout);
 
+    console.log('activity status:', response.status, response.ok);
+
+    if (response.status === 202) {
+      return null; // still computing, not an error
+    }
+
     if (!response.ok) {
       throw { status: response.status };
     }

@@ -110,12 +110,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Fetch repo data only
     github.fetchRepo(parsed.owner, parsed.repo, store.store.token)
       .then((repoData) => {
+        console.log('fetchRepo success:', repoData.full_name);
         store.updateRepo(id, { status: 'ready', data: repoData });
         repoCard.renderCard(id, repoData);
+        console.log('store after update:', store.getAllRepos());
         table.renderTable(store.getAllRepos());
         chart.updateChart(store.getAllRepos());
       })
       .catch((err) => {
+        console.log('fetchRepo error:', err);
         const errorClassified = errors.classifyError(err);
         store.updateRepo(id, { status: 'error', error: errorClassified });
         repoCard.renderError(id, errorClassified.message);

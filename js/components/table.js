@@ -4,8 +4,8 @@ let sortColumn = null;
 let sortAsc = true;
 
 export function renderTable(repos) {
-  const section = document.querySelector('#comparison-table').parentElement;
-  const container = document.getElementById('comparison-table');
+  const section = document.querySelector('#comparison-table-section');
+  const container = document.getElementById('comparison-table-section');
 
   const readyRepos = repos.filter(r => r.status === 'ready');
 

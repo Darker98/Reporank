@@ -60,3 +60,8 @@ body {
 html, body {
   height: 100%;
 }
+
+#comparison-table-section,
+#activity-chart-section {
+  display: none;
+}

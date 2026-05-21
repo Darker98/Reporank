@@ -2,7 +2,14 @@ let chart = null;
 
 export function initChart() {
   const canvas = document.getElementById('activityCanvas');
-  if (!canvas) return;
+  if (!canvas) {
+    console.error('Canvas not found');
+    return;
+  }
+  if (!window.Chart) {
+    console.error('Chart.js not loaded');
+    return;
+  }
 
   chart = new window.Chart(canvas, {
     type: 'bar',
@@ -50,11 +57,11 @@ export function updateChart(repos) {
   const readyRepos = repos.filter(r => r.status === 'ready' && r.activity);
 
   if (readyRepos.length === 0) {
-    document.getElementById('activity-chart').parentElement.style.display = 'none';
+    document.getElementById('activity-chart-section').style.display = 'none';
     return;
   }
 
-  document.getElementById('activity-chart').parentElement.style.display = 'block';
+  document.getElementById('activity-chart-section').style.display = 'block';
 
   chart.data.datasets = readyRepos.map((repo, idx) => {
     const activityData = repo.activity.map(w => w.total);
