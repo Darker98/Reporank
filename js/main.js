@@ -107,43 +107,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     const id = store.addRepo(parsed.owner, parsed.repo);
     repoCard.renderSkeleton(id);
 
-    // Fetch data
-    Promise.all([
-      github.fetchRepo(parsed.owner, parsed.repo, store.store.token),
-      github.fetchCommitActivity(parsed.owner, parsed.repo, store.store.token)
-    ]).then(([repoData, activityData]) => {
-      store.updateRepo(id, {
-        status: 'ready',
-        data: repoData,
-        activity: activityData
+    // Fetch repo data only
+    github.fetchRepo(parsed.owner, parsed.repo, store.store.token)
+      .then((repoData) => {
+        store.updateRepo(id, { status: 'ready', data: repoData });
+        repoCard.renderCard(id, repoData);
+        table.renderTable(store.getAllRepos());
+        chart.updateChart(store.getAllRepos());
+      })
+      .catch((err) => {
+        const errorClassified = errors.classifyError(err);
+        store.updateRepo(id, { status: 'error', error: errorClassified });
+        repoCard.renderError(id, errorClassified.message);
+        if (errorClassified.type === 'rate_limited') {
+          showErrorBanner(errorClassified.message);
+        }
       });
-      repoCard.renderCard(id, repoData);
-      table.renderTable(store.getAllRepos());
-      chart.updateChart(store.getAllRepos());
-    }).catch(async (err) => {
-      const errorClassified = errors.classifyError(err);
-      store.updateRepo(id, {
-        status: 'error',
-        error: errorClassified
-      });
-      repoCard.renderError(id, errorClassified.message);
-      if (errorClassified.type === 'rate_limited') {
-        showErrorBanner(errorClassified.message);
-      }
-    });
 
-    // Commit activity errors are silent
+    // Fetch commit activity separately — silent fail
     github.fetchCommitActivity(parsed.owner, parsed.repo, store.store.token)
       .then(activityData => {
-        const repo = store.getRepo(id);
-        if (repo && repo.status === 'ready') {
-          store.updateRepo(id, { activity: activityData });
-          chart.updateChart(store.getAllRepos());
-        }
+        store.updateRepo(id, { activity: activityData });
+        chart.updateChart(store.getAllRepos());
       })
-      .catch(() => {
-        // Silent fail for activity data
-      });
+      .catch(() => {});
   }
 
   addBtn.addEventListener('click', addRepoFlow);
