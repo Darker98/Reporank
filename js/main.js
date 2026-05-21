@@ -85,11 +85,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (activityData) {
           console.log('updating store with activity, sample:', activityData[0]);
           store.updateRepo(id, { activity: activityData });
+            const card = document.getElementById('cards-row').querySelector(`[data-id="${id}"]`);
+            const note = card?.querySelector('.activity-status');
+            if (note) note.remove();
           chart.updateChart(store.getAllRepos());
+        } else {
+        repoCard.renderActivityUnavailable(id); // retries exhausted
         }
       })
       .catch((err) => { 
-        console.log('activity fetch error:', err); 
+        console.log('activity fetch error:', err);
+        repoCard.renderActivityUnavailable(id);   // 403 or other error
         chart.updateChart(store.getAllRepos());
       });
   }  
@@ -133,6 +139,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         console.log('fetchRepo success:', repoData.full_name);
         store.updateRepo(id, { status: 'ready', data: repoData });
         repoCard.renderCard(id, repoData);
+        console.log('card in DOM?', document.querySelector(`[data-id="${id}"]`));
+        repoCard.renderActivityLoading(id);
         console.log('store after update:', store.getAllRepos());
         table.renderTable(store.getAllRepos());
         chart.updateChart(store.getAllRepos());

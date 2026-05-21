@@ -9,7 +9,7 @@ export function renderTable(repos) {
 
   const readyRepos = repos.filter(r => r.status === 'ready');
 
-  if (readyRepos.length < 2) {
+  if (readyRepos.length < 1) {
     container.innerHTML = '';
     section.style.display = 'none';
     return;

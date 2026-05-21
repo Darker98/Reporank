@@ -91,3 +91,37 @@ export function removeCard(id) {
     card.remove();
   }
 }
+
+export function renderActivityLoading(id) {
+  const card = document.getElementById('cards-row').querySelector(`[data-id="${id}"]`);
+  if (!card) return;
+  const existing = card.querySelector('.activity-status');
+  if (existing) existing.remove();
+
+  const note = document.createElement('div');
+  note.className = 'activity-status loading';
+  note.innerHTML = `<span class="activity-spinner"></span> Fetching activity data...`;
+  note.style.cssText = 'font-size: 12px; color: var(--text2); margin-top: 8px; display: flex; align-items: center; gap: 6px;';
+  card.appendChild(note);
+}
+
+export function renderActivityUnavailable(id) {
+  const card = document.getElementById('cards-row').querySelector(`[data-id="${id}"]`);
+  if (!card) return;
+  const existing = card.querySelector('.activity-status');
+  if (existing) existing.remove();
+
+  const note = document.createElement('div');
+  note.className = 'activity-status unavailable';
+  note.textContent = '⚠ Activity data unavailable for this repo.';
+  note.style.cssText = `
+    font-size: 12px;
+    color: var(--warn-text);
+    background: var(--warn-bg);
+    border: 0.5px solid var(--warn-text);
+    border-radius: var(--radius);
+    padding: 6px 10px;
+    margin-top: 8px;
+  `;
+  card.appendChild(note);
+}
