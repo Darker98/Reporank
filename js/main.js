@@ -88,7 +88,10 @@ document.addEventListener('DOMContentLoaded', async () => {
           chart.updateChart(store.getAllRepos());
         }
       })
-      .catch((err) => { console.log('activity fetch error:', err); });
+      .catch((err) => { 
+        console.log('activity fetch error:', err); 
+        chart.updateChart(store.getAllRepos());
+      });
   }  
 
   function addRepoFlow() {
