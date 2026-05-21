@@ -74,6 +74,23 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.log(msg);
   }
 
+  function fetchActivityWithRetry(owner, repo, token, id, retries = 3, delay = 3000) {
+    github.fetchCommitActivity(owner, repo, token)
+      .then(activityData => {
+        console.log('activity response:', owner + '/' + repo, activityData, 'retries left:', retries);
+        if (activityData === null && retries > 0) {
+          setTimeout(() => fetchActivityWithRetry(owner, repo, token, id, retries - 1, delay), delay);
+          return;
+        }
+        if (activityData) {
+          console.log('updating store with activity, sample:', activityData[0]);
+          store.updateRepo(id, { activity: activityData });
+          chart.updateChart(store.getAllRepos());
+        }
+      })
+      .catch((err) => { console.log('activity fetch error:', err); });
+  }  
+
   function addRepoFlow() {
     const input = repoInput.value.trim();
 
@@ -127,13 +144,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
       });
 
-    // Fetch commit activity separately — silent fail
-    github.fetchCommitActivity(parsed.owner, parsed.repo, store.store.token)
-      .then(activityData => {
-        store.updateRepo(id, { activity: activityData });
-        chart.updateChart(store.getAllRepos());
-      })
-      .catch(() => {});
+    // Fetch commit activity with retry logic
+    fetchActivityWithRetry(parsed.owner, parsed.repo, store.store.token, id);
   }
 
   addBtn.addEventListener('click', addRepoFlow);

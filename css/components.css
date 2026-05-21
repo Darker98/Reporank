@@ -345,3 +345,14 @@ a:hover {
 .section-title:first-of-type {
   margin-top: 0;
 }
+
+#comparison-table-section,
+#activity-chart-section {
+  display: none;
+}
+
+#activity-chart {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}

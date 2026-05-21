@@ -54,7 +54,7 @@ const colors = [
 export function updateChart(repos) {
   if (!chart) return;
 
-  const readyRepos = repos.filter(r => r.status === 'ready' && r.activity);
+  const readyRepos = repos.filter(r => r.status === 'ready');
 
   if (readyRepos.length === 0) {
     document.getElementById('activity-chart-section').style.display = 'none';
@@ -63,7 +63,15 @@ export function updateChart(repos) {
 
   document.getElementById('activity-chart-section').style.display = 'block';
 
-  chart.data.datasets = readyRepos.map((repo, idx) => {
+  const reposWithActivity = readyRepos.filter(r => r.activity);
+
+  if (reposWithActivity.length === 0) {
+    chart.data.datasets = [];
+    chart.update();
+    return;
+  }
+
+  chart.data.datasets = reposWithActivity.map((repo, idx) => {
     const activityData = repo.activity.map(w => w.total);
     return {
       label: `${repo.owner}/${repo.repo}`,
