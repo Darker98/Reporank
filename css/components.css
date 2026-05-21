@@ -1,0 +1,347 @@
+@keyframes shimmer {
+  0% {
+    background-color: var(--surface);
+  }
+  50% {
+    background-color: var(--surface2);
+  }
+  100% {
+    background-color: var(--surface);
+  }
+}
+
+/* Card styles */
+.card {
+  background-color: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.card.loading {
+  animation: shimmer 1.5s infinite;
+}
+
+.card.error {
+  border-color: var(--danger-bg);
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+/* Card header with avatar and close button */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.card-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+
+.card-title {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.card-title a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.card-title a:hover {
+  text-decoration: underline;
+}
+
+.card-close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: var(--text3);
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-close:hover {
+  color: var(--text);
+}
+
+.card-description {
+  font-size: 0.875rem;
+  color: var(--text2);
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background-color: var(--accent-bg);
+  color: var(--accent-text);
+  border: 0.5px solid var(--accent);
+}
+
+.badge-lang {
+  background-color: var(--accent-bg);
+  color: var(--accent-text);
+  border: 0.5px solid var(--accent);
+}
+
+.card-stats {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: var(--text2);
+  margin-bottom: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 0.5px solid var(--border2);
+}
+
+.card-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.card-footer {
+  font-size: 0.8rem;
+  color: var(--text3);
+  border-top: 0.5px solid var(--border2);
+  padding-top: 0.75rem;
+}
+
+/* Button styles */
+.btn {
+  background-color: transparent;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--text);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  background-color: var(--surface2);
+  border-color: var(--border);
+}
+
+.btn-danger {
+  border-color: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.btn-danger:hover {
+  background-color: var(--danger-bg);
+}
+
+/* Input and form styles */
+input[type="text"],
+input[type="password"] {
+  padding: 0.5rem 0.75rem;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+/* Error banner */
+#error-banner {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+  padding: 1rem 1.5rem;
+  border-bottom: 0.5px solid var(--danger-text);
+  font-size: 0.875rem;
+  z-index: 1000;
+  animation: slideDown 0.3s ease-out;
+}
+
+#error-banner.show {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Skeleton placeholder */
+.skeleton-line {
+  background-color: var(--surface2);
+  height: 12px;
+  margin-bottom: 0.75rem;
+  border-radius: 4px;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Table styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  border-bottom: 0.5px solid var(--border2);
+  font-size: 14px;
+  text-align: left;
+}
+
+th {
+  font-weight: 500;
+  background-color: var(--surface2);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+th:hover {
+  background-color: var(--border2);
+}
+
+th.sorted {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+tr:hover td {
+  background-color: var(--surface2);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Token bar */
+#token-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background-color: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+#token-bar label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+#token-input {
+  flex: 1;
+  max-width: 300px;
+}
+
+#rate-limit-info {
+  font-size: 0.8rem;
+  color: var(--text2);
+  margin-left: auto;
+  padding-right: 1rem;
+}
+
+/* Add section */
+#add-section {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+#repo-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+#add-btn {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+#add-btn:hover {
+  opacity: 0.9;
+}
+
+#add-btn:active {
+  opacity: 0.8;
+}
+
+.input-error {
+  font-size: 0.75rem;
+  color: var(--danger-text);
+  margin-top: 0.25rem;
+}
+
+/* Section titles */
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  margin-top: 2rem;
+}
+
+.section-title:first-of-type {
+  margin-top: 0;
+}

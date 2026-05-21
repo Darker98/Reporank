@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Repo Analyzer</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🔍 GitHub Repo Analyzer</h1>
+    <div id="token-bar">
+      <label for="token-input">GitHub Token (optional):</label>
+      <input type="password" id="token-input" placeholder="ghp_...">
+      <button id="token-save-btn" class="btn">Save</button>
+      <div id="rate-limit-info"></div>
+    </div>
+  </header>
+
+  <div id="error-banner"></div>
+
+  <main>
+    <div id="add-section">
+      <input type="text" id="repo-input" placeholder="Enter repo URL or owner/repo (e.g., facebook/react)">
+      <button id="add-btn" class="btn">Add Repository</button>
+    </div>
+
+    <h2 class="section-title">Repository Cards</h2>
+    <div id="cards-row"></div>
+
+    <h2 class="section-title">Activity Chart (Last 52 Weeks)</h2>
+    <div id="activity-chart" style="display: none;">
+      <canvas id="activityCanvas"></canvas>
+    </div>
+
+    <h2 class="section-title">Comparison Table</h2>
+    <div id="comparison-table" style="display: none;"></div>
+  </main>
+
+  <footer>
+    <p>Compare up to 10+ GitHub repositories side-by-side. Data refreshes in real-time. | <a href="https://docs.github.com/en/rest" target="_blank">GitHub API Docs</a></p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
