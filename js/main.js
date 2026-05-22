@@ -87,6 +87,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           store.updateRepo(id, { activity: activityData });
             const card = document.getElementById('cards-row').querySelector(`[data-id="${id}"]`);
             const note = card?.querySelector('.activity-status');
+            console.log('clearing spinner, note found?', note);
             if (note) note.remove();
           chart.updateChart(store.getAllRepos());
         } else {
