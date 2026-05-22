@@ -46,7 +46,7 @@ Another worse choice: Making raw `fetch` calls directly in event listeners with 
 
 **GitHub returning `202 Accepted` for commit activity stats.**
 
-**File:** `js/api/github.js`, the `fetchCommitActivity` function specifically:
+**File:** `js/api/github.js`, line 57: the `fetchCommitActivity` function specifically:
 
 ```js
 if (response.status === 202) {
@@ -54,7 +54,7 @@ if (response.status === 202) {
 }
 ```
 
-**What happens without this:** GitHub returns `202` with an empty body when it hasn't yet computed commit activity stats for a repo (this happens on first request, or for repos that haven't been queried recently). Without this check, the code falls through to `return await response.json()`, which throws a JSON parse error on the empty body. That error propagates up, gets caught by the `.catch()` handler, and renders the repo card as an error state — even though the repo data itself loaded fine with a `200 OK`.
+**What happens without this:** GitHub returns `202` with an empty body when it hasn't yet computed commit activity stats for a repo (this happens on first request, or for repos that haven't been queried recently). Without this check, the code falls through to `return await response.json()` on line 64, which throws a JSON parse error on the empty body. That error propagates up, gets caught by the `.catch()` handler, and renders the repo card as an error state, even though the repo data itself loaded fine with a `200 OK`.
 
 **With this handling:** `fetchCommitActivity` returns `null` cleanly. The retry logic in `main.js` (`fetchActivityWithRetry`) detects `null` and retries up to 5 times with a 5 second delay, giving GitHub time to compute the stats. If they never arrive (e.g. a 403 on large repos like `torvalds/linux`), the card shows a visible warning instead of breaking.
 
